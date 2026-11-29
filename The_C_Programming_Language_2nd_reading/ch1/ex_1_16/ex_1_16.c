@@ -1,5 +1,5 @@
 #include <stdio.h>
-#define MAXLINE 1000    /* maximum input line size */
+#define MAXLINE 3000    /* maximum input line size, need to be flexible */
 
 int getlinec(char line[], int maxline);
 void copy(char to[], char from[]);
