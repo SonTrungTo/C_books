@@ -1,5 +1,5 @@
 #include <stdio.h>
-#define MAXLINE 3000    /* maximum input line size, need to be flexible */
+#define MAXLINE 1000    /* maximum input line size */
 
 int getlinec(char line[], int maxline);
 void copy(char to[], char from[]);
@@ -29,18 +29,26 @@ int main()
 
 /* getlinec: return the length of each line. An EOF returns 0 */
 int getlinec(char s[], int lim) {
-    int c, i;
+    int c, i, j;
 
-    c = 0; // c must be init first
+    c = 0;
+    j = 0; 
 
-    for (i = 0; i < lim - 1 && (c = getchar()) != EOF && c != '\n'; i++)
-        s[i] = c;
-    /* Newline character to be added next-to-last */
+    for (i = 0; (c = getchar()) != EOF && c != '\n'; i++)
+        // i can exceed lim so we need another variable j to index the array
+        // Need to increment j because the loop only increment i
+        // j < lim - 2 because it needs to account for the newline and EOF OR one more char and EOF
+        if (j < lim - 2) {
+            s[j] = c;
+            ++j;
+        }
+    /* Non EOF character to be added next-to-last */
     if (c == '\n') {
-        s[i] = c;
+        s[j] = c;
+        ++j;
         ++i;
     }
-    s[i] = '\0';
+    s[j] = '\0';
 
     return i;
 }
