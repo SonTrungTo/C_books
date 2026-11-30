@@ -29,18 +29,28 @@ int main()
 
 /* getlinec: return the length of each line. An EOF returns 0 */
 int getlinec(char s[], int lim) {
-    int c, i;
+    int c, i, j;
 
-    c = 0; // c must be init first
+    c = 0;
+    j = 0; 
 
-    for (i = 0; i < lim - 1 && (c = getchar()) != EOF && c != '\n'; i++)
-        s[i] = c;
-    /* Newline character to be added next-to-last */
+    for (i = 0; (c = getchar()) != EOF && c != '\n'; i++)
+        // i can exceed lim so we need another variable j to index the array
+        // Need to increment j because the loop only increment i
+        // j < lim - 1 keeps the last slot free for '\0'
+        if (j < lim - 1) {
+            s[j] = c;
+            ++j;
+        }
+    /* The newline always counts in the length; store it only if it fits */
     if (c == '\n') {
-        s[i] = c;
+        if (j < lim - 1) {
+            s[j] = c;
+            ++j;
+        }
         ++i;
     }
-    s[i] = '\0';
+    s[j] = '\0';
 
     return i;
 }
