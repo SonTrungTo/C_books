@@ -37,15 +37,17 @@ int getlinec(char s[], int lim) {
     for (i = 0; (c = getchar()) != EOF && c != '\n'; i++)
         // i can exceed lim so we need another variable j to index the array
         // Need to increment j because the loop only increment i
-        // j < lim - 2 because it needs to account for the newline and EOF OR one more char and EOF
-        if (j < lim - 2) {
+        // j < lim - 1 keeps the last slot free for '\0'
+        if (j < lim - 1) {
             s[j] = c;
             ++j;
         }
-    /* Non EOF character to be added next-to-last */
+    /* The newline always counts in the length; store it only if it fits */
     if (c == '\n') {
-        s[j] = c;
-        ++j;
+        if (j < lim - 1) {
+            s[j] = c;
+            ++j;
+        }
         ++i;
     }
     s[j] = '\0';
