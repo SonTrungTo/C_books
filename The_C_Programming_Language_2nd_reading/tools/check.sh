@@ -26,6 +26,12 @@ row() {                                  # one line of the job summary
   fi
 }
 
+warn() {                                 # yellow warning on the CI run page
+  if [[ -n ${GITHUB_ACTIONS:-} ]]; then
+    echo "::warning title=$1::$2"
+  fi
+}
+
 check() {
   local dir=${1%/}
   local bin=$dir/${dir##*/}.out          # *.out is already git-ignored
@@ -46,6 +52,7 @@ check() {
   fi
   if (( ${#tests[@]} == 0 )); then
     echo "   compiles; no tests yet"; row "$dir" "🟡 compiles, no tests"
+    warn "No tests" "$dir compiles but has no tests yet"
     return "$SUCCESS_CODE"
   fi
 
