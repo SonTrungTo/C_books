@@ -26,10 +26,16 @@ row() {                                  # one line of the job summary
   fi
 }
 
+warn() {                                 # yellow warning on the CI run page
+  if [[ -n ${GITHUB_ACTIONS:-} ]]; then
+    echo "::warning title=$1::$2"
+  fi
+}
+
 check() {
   local dir=${1%/}
   local bin=$dir/${dir##*/}.out          # *.out is already git-ignored
-  local srcs=("$dir"/*.c) tests=("$dir"/tests/*.in)
+  local srcs=("$dir"/*.c) common=("${dir%/*}"/common/*.c) tests=("$dir"/tests/*.in)
   local t base why rc out err pass=0 fail=0 args
   echo "== $dir"
 
@@ -40,12 +46,13 @@ check() {
     echo "   no .c files (written answer)"; row "$dir" "📝 text only"
     return "$SUCCESS_CODE"
   fi
-  if ! "$CC" "${CFLAGS[@]}" -o "$bin" "${srcs[@]}"; then
+  if ! "$CC" "${CFLAGS[@]}" -o "$bin" "${srcs[@]}" "${common[@]}"; then
     echo "   FAIL: does not compile (gcc's messages are above)"
     row "$dir" "❌ does not compile"; return 1
   fi
   if (( ${#tests[@]} == 0 )); then
     echo "   compiles; no tests yet"; row "$dir" "🟡 compiles, no tests"
+    warn "No tests" "$dir compiles but has no tests yet"
     return "$SUCCESS_CODE"
   fi
 
