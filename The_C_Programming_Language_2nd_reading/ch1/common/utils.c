@@ -33,3 +33,40 @@ int getlinec(char s[], int lim) {
 
     return i;
 }
+
+/* printlines: print lines that are at least min_length characters long */
+int printlines(char s[], int lim, int min_length) {
+    int c, i, j, p;
+
+    c = 0;
+    j = 0;
+    p = 0;
+
+    for (i = 0; (c = getchar()) != EOF && c != '\n'; i++)
+        // i can exceed lim so we need another variable j to index the array
+        // Need to increment j because the loop only increment i
+        // j < lim - 1 keeps the last slot free for '\0'
+        if (j < lim - 1) {
+            s[j] = c;
+            ++j;
+        } else if (i >= min_length) {
+            if (p == 0) {
+                s[j] = '\0';
+                printf("%s", s);
+                p = 1;
+            }
+            else
+                putchar(c);
+        }
+    /* The newline always counts in the length; store it only if it fits */
+    if (c == '\n') {
+        if (j < lim - 1) {
+            s[j] = c;
+            ++j;
+        }
+        ++i;
+    }
+    s[j] = '\0';
+
+    return i;
+}

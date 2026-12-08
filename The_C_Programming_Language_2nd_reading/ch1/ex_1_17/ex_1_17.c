@@ -1,11 +1,15 @@
 /* Print lines longer than 80 characters */
+#include "../common/utils.h"
+
 #include <stdio.h>
 
+#define MAXLINE 1000  /* maximum input line size */
+#define MIN_LENGTH 81 /* minimum length of line to print */
+
 int main() {
-    char c;
+    char line[MAXLINE];     /* current input line */
 
-    c = 45;
+    while (printlines(line, MAXLINE, MIN_LENGTH) > 0)
+        ;
 
-    putchar(c);
-    printf("Print lines longer than 80 characters: \n");
 }
