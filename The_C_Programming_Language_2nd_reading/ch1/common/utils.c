@@ -49,7 +49,7 @@ int printlines(char s[], int lim, int min_length) {
         if (j < lim - 1) {
             s[j] = c;
             ++j;
-        } else if (i >= min_length) {
+        } else {
             if (p == 0) {
                 s[j] = '\0';
                 printf("%s", s);
@@ -67,6 +67,9 @@ int printlines(char s[], int lim, int min_length) {
         ++i;
     }
     s[j] = '\0';
+
+    if (p == 0 && i >= min_length)
+        printf("%s", s);
 
     return i;
 }
