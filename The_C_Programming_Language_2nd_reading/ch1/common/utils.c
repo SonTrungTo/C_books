@@ -55,8 +55,7 @@ int printlines(char s[], int lim, int min_length) {
                 printf("%s", s);
                 p = 1;
             }
-            else
-                putchar(c);
+            putchar(c);
         }
     /* The newline always counts in the length; store it only if it fits */
     if (c == '\n') {
@@ -64,12 +63,18 @@ int printlines(char s[], int lim, int min_length) {
             s[j] = c;
             ++j;
         }
+        if (p == 1) putchar(c);
         ++i;
     }
     s[j] = '\0';
 
-    if (p == 0 && i >= min_length)
+    if (p == 0 && (
+        (c == '\n' && i - 1 >= min_length) ||
+        (c != '\n' && i >= min_length)
+    )) {
         printf("%s", s);
+        if (c == '\n' && j == (lim - 1)) putchar(c);
+    }
 
     return i;
 }
