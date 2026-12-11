@@ -8,3 +8,10 @@ repos:
     hooks:
       - id: clang-format
         types_or: [c]                   # .c and .h files
+  - repo: local
+    hooks:
+      - id: exercise-tests
+        name: build and test staged exercises
+        entry: make -C The_C_Programming_Language_2nd_reading staged
+        language: unsupported           # uses your own make and gcc
+        pass_filenames: false           # `make staged` asks git itself
