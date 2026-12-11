@@ -5,6 +5,7 @@ on:
       paths:
         - "The_C_Programming_Language_2nd_reading/**"
         - ".github/workflows/knr-2nd-reading.yml"
+        - ".pre-commit-config.yaml"
     workflow_dispatch:                  # adds a "Run workflow" button
   
 concurrency:                            # a newer push cancels the older run
@@ -35,7 +36,7 @@ jobs:
         dir: ${{ fromJSON(needs.list.outputs.dirs) }}
     runs-on: *runner
     container: gcc:15.2.0
-    defaults:
+    defaults: &in-book                    # the lint job reuses this
       run:
         working-directory: The_C_Programming_Language_2nd_reading
     steps:
@@ -44,3 +45,14 @@ jobs:
         env:
           DIR: ${{ matrix.dir }}              # passed as data, not pasted into bash
         run: bash tools/check.sh "$DIR"
+
+  lint:                                   # same as `make lint` on the laptop
+    runs-on: *runner
+    defaults: *in-book
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v10.4.2  # gives uvx (no floating v10 tag)
+        with:
+          version: "0.12.0"               # same uv as the laptop
+          enable-cache: false             # nothing worth caching yet
+      - run: make lint

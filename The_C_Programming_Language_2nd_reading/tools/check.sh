@@ -3,6 +3,7 @@
 #
 #   bash tools/check.sh                every ch*/ex_*/ folder (what CI runs)
 #   bash tools/check.sh ch1/ex_1_16    only the folders you name
+#   BUILD_ONLY=1 bash tools/check.sh ch1/ex_1_16    compile only (make run)
 #
 # One folder = one exercise. Every .c file in it is compiled into one
 # program; each tests/NAME.in is fed to stdin, and stdout must match
@@ -26,10 +27,16 @@ row() {                                  # one line of the job summary
   fi
 }
 
+warn() {                                 # yellow warning on the CI run page
+  if [[ -n ${GITHUB_ACTIONS:-} ]]; then
+    echo "::warning title=$1::$2"
+  fi
+}
+
 check() {
   local dir=${1%/}
   local bin=$dir/${dir##*/}.out          # *.out is already git-ignored
-  local srcs=("$dir"/*.c) tests=("$dir"/tests/*.in)
+  local srcs=("$dir"/*.c) common=("${dir%/*}"/common/*.c) tests=("$dir"/tests/*.in)
   local t base why rc out err pass=0 fail=0 args
   echo "== $dir"
 
@@ -40,12 +47,16 @@ check() {
     echo "   no .c files (written answer)"; row "$dir" "📝 text only"
     return "$SUCCESS_CODE"
   fi
-  if ! "$CC" "${CFLAGS[@]}" -o "$bin" "${srcs[@]}"; then
+  if ! "$CC" "${CFLAGS[@]}" -o "$bin" "${srcs[@]}" "${common[@]}"; then
     echo "   FAIL: does not compile (gcc's messages are above)"
     row "$dir" "❌ does not compile"; return 1
   fi
+  if [[ -n ${BUILD_ONLY:-} ]]; then      # make run: build only, skip the tests
+    echo "   built $bin"; return "$SUCCESS_CODE"
+  fi
   if (( ${#tests[@]} == 0 )); then
     echo "   compiles; no tests yet"; row "$dir" "🟡 compiles, no tests"
+    warn "No tests" "$dir compiles but has no tests yet"
     return "$SUCCESS_CODE"
   fi
 

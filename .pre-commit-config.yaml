@@ -1,0 +1,17 @@
+# Git hooks for this repo, run before every commit. To set them up once
+# per clone, run `make install` in The_C_Programming_Language_2nd_reading/.
+# They only check the exercise folders (ch*/ex_*/) of that book.
+files: ^The_C_Programming_Language_2nd_reading/ch[0-9]+/ex_[^/]+/
+repos:
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v23.1.5                        # VS Code bundles 23.1.1
+    hooks:
+      - id: clang-format
+        types_or: [c]                   # .c and .h files
+  - repo: local
+    hooks:
+      - id: exercise-tests
+        name: build and test staged exercises
+        entry: make -C The_C_Programming_Language_2nd_reading staged
+        language: unsupported           # uses your own make and gcc
+        pass_filenames: false           # `make staged` asks git itself
