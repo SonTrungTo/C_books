@@ -3,6 +3,7 @@
 #
 #   bash tools/check.sh                every ch*/ex_*/ folder (what CI runs)
 #   bash tools/check.sh ch1/ex_1_16    only the folders you name
+#   BUILD_ONLY=1 bash tools/check.sh ch1/ex_1_16    compile only (make run)
 #
 # One folder = one exercise. Every .c file in it is compiled into one
 # program; each tests/NAME.in is fed to stdin, and stdout must match
@@ -49,6 +50,9 @@ check() {
   if ! "$CC" "${CFLAGS[@]}" -o "$bin" "${srcs[@]}" "${common[@]}"; then
     echo "   FAIL: does not compile (gcc's messages are above)"
     row "$dir" "❌ does not compile"; return 1
+  fi
+  if [[ -n ${BUILD_ONLY:-} ]]; then      # make run: build only, skip the tests
+    echo "   built $bin"; return "$SUCCESS_CODE"
   fi
   if (( ${#tests[@]} == 0 )); then
     echo "   compiles; no tests yet"; row "$dir" "🟡 compiles, no tests"

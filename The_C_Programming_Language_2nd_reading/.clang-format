@@ -1,0 +1,9 @@
+# K&R layout for the exercise folders. The pre-commit hook and `make lint`
+# apply it; VS Code's Format Document (Ctrl+Shift+I) uses it too.
+# LLVM already gives 80 columns, spaces only, `char *p`, flush case labels.
+BasedOnStyle: LLVM
+IndentWidth: 4                          # same as .editorconfig
+BreakBeforeBraces: Linux                # function `{` on its own line
+AllowShortFunctionsOnASingleLine: None  # no `int f(void) { return 0; }`
+AlignConsecutiveMacros: Consecutive     # #define IN  1 / #define OUT 0
+SortIncludes: Never                     # keep includes in your order
