@@ -50,6 +50,11 @@ int printlines(char s[], int lim, int min_length) {
             s[j] = c;
             ++j;
         } else {
+        /* If the buffer is too small,
+        ** print the whole line and putchar the rest until it ends
+        ** there are 2 edge cases: j = lim - 1 and the next character is a newline
+        ** and ONLY the next character is a newline.
+        **/
             if (p == 0) {
                 s[j] = '\0';
                 printf("%s", s);
@@ -57,22 +62,35 @@ int printlines(char s[], int lim, int min_length) {
             }
             putchar(c);
         }
-    /* The newline always counts in the length; store it only if it fits */
+    /* The newline always counts in the length; store it only if it fits
+    ** otherwise it will miss the newline as it needs to store the null '\0' character
+    **/
     if (c == '\n') {
         if (j < lim - 1) {
             s[j] = c;
             ++j;
         }
+        // This is to print the newline if the buffer was too small,
+        // exceeds the limit (the latter case above).
         if (p == 1) putchar(c);
         ++i;
     }
     s[j] = '\0';
 
+    /** Print the line:
+    *** - if the line ends with a newline, discount it from the total as
+    *** it doesn't count towards the character length
+    *** - if the line doesn't end with a newline, count it towards the total
+    *** character length
+    **/
     if (p == 0 && (
         (c == '\n' && i - 1 >= min_length) ||
         (c != '\n' && i >= min_length)
     )) {
         printf("%s", s);
+        /* Print the newline if the buffer was too small, stops at the limit
+        ** (the former case above happened).
+        **/
         if (c == '\n' && j == (lim - 1)) putchar(c);
     }
 
