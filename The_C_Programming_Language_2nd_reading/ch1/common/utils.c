@@ -158,6 +158,7 @@ int printlines_trimmed(char s[], int lim, int min_length) {
 /* need to fix! */
 /* need to fix, Friday already! */
 /* need to fix, Saturday night, watching movies... */
+/* need to fix. Sunday night */
 int trimlines(char s[], int lim) {
     int i, n;
 
