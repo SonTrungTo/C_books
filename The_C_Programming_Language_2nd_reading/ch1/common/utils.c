@@ -155,7 +155,6 @@ int printlines_trimmed(char s[], int lim, int min_length) {
 }
 
 /* trimlines: remove trailing blanks and tabs from each line */
-/* Fix this code */
 int trimlines(char s[], int lim) {
     int i, n;
 
